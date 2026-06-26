@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detroit Fame Factory Holdings LLC</title>
+<meta name="description" content="Detroit Fame Factory Holdings LLC — Inventors · Icons · Innovators">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:   #0d0a2e;
+  --white: #FFFFFF;
+  --gold:  #E8B84B;
+  --mono:  'Space Mono', monospace;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--mono);
+  overflow-x: hidden;
+}
+
+#bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 32px 100px;
+}
+
+
+.mark-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: arrive 2.4s 0.2s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+
+.mark-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.mark-label {
+  font-size: 7px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(232,184,75,0.28);
+}
+
+.connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding-bottom: 16px;
+}
+
+.connector-dot {
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: rgba(240,236,226,0.15);
+}
+
+.connector-line {
+  width: 1px; height: 32px;
+  background: linear-gradient(to bottom, rgba(42,133,208,0.4), rgba(232,184,75,0.4));
+}
+
+.ecircnet-svg {
+  width: 90px;
+  height: 90px;
+}
+
+
+#hex-canvas { display: block; overflow: visible; }
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 16px;
+  opacity: 0;
+  animation: arrive 1.8s 1.2s ease forwards;
+}
+
+.company {
+  font-size: clamp(13px, 2vw, 20px);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-align: center;
+  line-height: 1.9;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: arrive 1.8s 1.5s ease forwards;
+}
+
+.rule {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, transparent, rgba(232,184,75,0.5), transparent);
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: arrive 1.8s 1.9s ease forwards;
+}
+
+.tagline {
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  text-align: center;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: arrive 1.8s 2.1s ease forwards;
+}
+
+.descriptor {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.48);
+  text-align: center;
+  max-width: 520px;
+  line-height: 1.9;
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: arrive 1.8s 2.4s ease forwards;
+}
+
+
+
+.foot {
+  position: fixed;
+  bottom: 20px;
+  left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 40px;
+  z-index: 2;
+  opacity: 0;
+  animation: arrive 1.8s 3.2s ease forwards;
+}
+
+.foot span {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; }
+}
+
+@media (max-width: 600px) {
+  .foot { display: none; }
+  .company { font-size: 12px; }
+  .portal { font-size: 9px; padding: 16px 24px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<main class="stage">
+  <div class="mark-wrap">
+    <!-- DFF mark -->
+    <div class="mark-block">
+      <canvas id="hex-canvas" width="100" height="100"></canvas>
+      <div class="mark-label">Detroit Fame Factory</div>
+    </div>
+
+    <!-- connector -->
+    <div class="connector">
+      <div class="connector-dot"></div>
+      <div class="connector-line"></div>
+      <div class="connector-dot"></div>
+    </div>
+
+    <!-- EcircNet closing loop -->
+    <div class="mark-block">
+      <svg class="ecircnet-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+        <line x1="72" y1="68" x2="148" y2="68" stroke="rgba(232,184,75,0.55)" stroke-width="7" stroke-linecap="round"/>
+        <line x1="72" y1="110" x2="152" y2="110" stroke="rgba(232,184,75,0.55)" stroke-width="7" stroke-linecap="round"/>
+        <line x1="72" y1="152" x2="148" y2="152" stroke="rgba(232,184,75,0.55)" stroke-width="7" stroke-linecap="round"/>
+        <line x1="72" y1="68" x2="72" y2="152" stroke="rgba(232,184,75,0.55)" stroke-width="7" stroke-linecap="round"/>
+        <path d="M 155 75 A 68 68 0 1 0 155 145" fill="none" stroke="rgba(232,184,75,0.60)" stroke-width="7" stroke-linecap="round"/>
+        <path id="closing-arc" d="M 155 145 A 68 68 0 0 0 155 75" fill="none" stroke="#e8b84b" stroke-width="7" stroke-linecap="round" stroke-dasharray="80" stroke-dashoffset="80"/>
+        <circle cx="152" cy="110" r="13" fill="#1d9e75" opacity="0.9"/>
+        <circle id="pulse-ring" cx="152" cy="110" r="13" fill="none" stroke="#1d9e75" stroke-width="2" opacity="0"/>
+      </svg>
+      <div class="mark-label">EcircNet™</div>
+    </div>
+  </div>
+
+  <p class="eyebrow">Detroit &nbsp;·&nbsp; Michigan &nbsp;·&nbsp; Est. 2023</p>
+  <h1 class="company">Detroit Fame Factory<sup style="font-size:0.5em;vertical-align:super;letter-spacing:0;">™</sup><br>Holdings LLC</h1>
+  <div class="rule"></div>
+  <p class="tagline">Inventors &nbsp;·&nbsp; Icons &nbsp;·&nbsp; Innovators</p>
+  <p class="descriptor">Detroit Fame Factory Holdings LLC is the parent company of EcircNet™ &mdash; Circular Planetary Intelligence. Patent pending. Currently in private development.</p>
+
+
+</main>
+
+<footer class="foot">
+  <span>Patent Pending · Five Families</span>
+  <span>UN Global Compact Signatory</span>
+</footer>
+
+<script>
+// ── THE LIVING TESSELLATION ──────────────────────────────────────────────────
+//
+// A field of nested hexagons — the geometry of nature made computational.
+// No lines between nodes. No travel paths. No shooting stars.
+// Just the oldest structure in the universe, slowly breathing.
+//
+// Three layers of behavior:
+//   1. The field rotates — imperceptibly slow, one revolution per ~90 seconds
+//   2. Individual cells breathe — each on its own phase, like organisms
+//   3. Once every few seconds, a single cell "verifies" — 
+//      blooms gold from its center outward, then returns to indigo.
+//      Not a flash. A confirmation.
+
+(function() {
+  const canvas = document.getElementById('bg');
+  const ctx    = canvas.getContext('2d');
+  let W, H, cells, fieldAngle, verifying;
+
+  const HEX_SIZE   = 38;   // base hex radius
+  const ROT_SPEED  = (Math.PI * 2) / (90 * 60); // full rotation in 90 seconds at 60fps
+  const CELL_ALPHA = 0.055; // base stroke opacity — almost invisible
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    buildCells();
+  }
+
+  // Build a tessellating hex grid that covers the viewport with generous bleed
+  function buildCells() {
+    cells = [];
+    const s  = HEX_SIZE;
+    const w  = s * Math.sqrt(3);
+    const h  = s * 2;
+    const cols = Math.ceil((W + w  * 4) / w)  + 2;
+    const rows = Math.ceil((H + h  * 3) / (h * 0.75)) + 2;
+
+    for (let row = -2; row < rows; row++) {
+      for (let col = -2; col < cols; col++) {
+        const offset = (row % 2) * (w / 2);
+        cells.push({
+          // position in grid space (will be rotated around center)
+          gx: col * w + offset - W * 0.5,
+          gy: row * h * 0.75   - H * 0.5,
+          phase:  Math.random() * Math.PI * 2,
+          speed:  0.003 + Math.random() * 0.004,
+          // verification state: 0 = idle, >0 = blooming
+          vState: 0,
+          vMax:   0,
+        });
+      }
+    }
+
+    verifying = [];
+  }
+
+  // Trigger a "verification bloom" on a random cell
+  function triggerVerification() {
+    const c = cells[Math.floor(Math.random() * cells.length)];
+    // only trigger if not already verifying
+    if (c.vState === 0) {
+      c.vState = 0.001;
+      c.vMax   = 0.55 + Math.random() * 0.25;
+      verifying.push(c);
+    }
+  }
+
+  // Draw one hexagon (flat-top) at cx,cy with radius r
+  function hexPath(cx, cy, r) {
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = (Math.PI / 3) * i - Math.PI / 6;
+      const x = cx + r * Math.cos(a);
+      const y = cy + r * Math.sin(a);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  }
+
+  let lastVerify = 0;
+  let t = 0;
+
+  function draw(now) {
+    ctx.clearRect(0, 0, W, H);
+
+    // Advance field rotation
+    fieldAngle += ROT_SPEED;
+    t++;
+
+    // Trigger verification every ~3-5 seconds
+    if (t - lastVerify > 480 + Math.floor(Math.random() * 240)) {
+      triggerVerification();
+      // occasionally two at once — like parallel validation
+      // single bloom only
+      lastVerify = t;
+    }
+
+    const cx = W / 2, cy = H / 2;
+
+    for (const cell of cells) {
+      // Advance breath phase
+      cell.phase += cell.speed;
+
+      // Rotate grid coordinates around viewport center
+      const cos = Math.cos(fieldAngle);
+      const sin = Math.sin(fieldAngle);
+      const rx = cell.gx * cos - cell.gy * sin + cx;
+      const ry = cell.gx * sin + cell.gy * cos + cy;
+
+      // Cull cells well outside viewport
+      if (rx < -HEX_SIZE * 2 || rx > W + HEX_SIZE * 2 ||
+          ry < -HEX_SIZE * 2 || ry > H + HEX_SIZE * 2) continue;
+
+      // ── BREATH LAYER ──
+      // Each cell pulses slightly — like slow respiration
+      const breath = CELL_ALPHA + 0.022 * Math.sin(cell.phase);
+
+      // outer hex — hairline, barely there
+      hexPath(rx, ry, HEX_SIZE);
+      ctx.strokeStyle = `rgba(120, 105, 220, ${breath * 3})`;
+      ctx.lineWidth = 0.5;
+      ctx.stroke();
+
+      // inner hex — nested, 55% size, even fainter
+      hexPath(rx, ry, HEX_SIZE * 0.55);
+      ctx.strokeStyle = `rgba(140, 120, 235, ${breath * 1.6})`;
+      ctx.lineWidth = 0.4;
+      ctx.stroke();
+
+      // ── VERIFICATION BLOOM ──
+      if (cell.vState > 0) {
+        if (cell.vState < cell.vMax) {
+          cell.vState += 0.004;
+        } else {
+          cell.vState -= 0.002;
+          if (cell.vState <= 0) {
+            cell.vState = 0;
+            verifying = verifying.filter(v => v !== cell);
+          }
+        }
+
+        if (cell.vState > 0) {
+          const v = cell.vState;
+          const pulse = Math.max(0, Math.sin((v / cell.vMax) * Math.PI));
+
+          if (pulse > 0.01) {
+            const bloomR = HEX_SIZE * 0.8 * pulse;
+            if (bloomR > 0.1) {
+              const gr = ctx.createRadialGradient(rx, ry, 0, rx, ry, bloomR);
+              gr.addColorStop(0,   `rgba(232, 184, 75, ${0.22 * pulse})`);
+              gr.addColorStop(0.5, `rgba(232, 184, 75, ${0.09 * pulse})`);
+              gr.addColorStop(1,   'rgba(232, 184, 75, 0)');
+              ctx.beginPath();
+              ctx.arc(rx, ry, bloomR, 0, Math.PI * 2);
+              ctx.fillStyle = gr;
+              ctx.fill();
+            }
+
+            hexPath(rx, ry, HEX_SIZE);
+            ctx.strokeStyle = `rgba(232, 184, 75, ${0.32 * pulse})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+
+            const dotR = 1.2 * pulse;
+            if (dotR > 0.1) {
+              ctx.beginPath();
+              ctx.arc(rx, ry, dotR, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(255, 220, 120, ${0.65 * pulse})`;
+              ctx.fill();
+            }
+          }
+        }
+      }
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', resize);
+  fieldAngle = 0;
+  resize();
+  requestAnimationFrame(draw);
+})();
+
+// ── SHAPE-SHIFTING HEXAGON MARK ──────────────────────────────────────────────
+(function() {
+  const canvas = document.getElementById('hex-canvas');
+  const ctx    = canvas.getContext('2d');
+  const SIZE   = 100;
+  const cx = SIZE / 2, cy = SIZE / 2;
+  const r  = SIZE * 0.42;
+  let angle = 0;
+
+  function draw() {
+    ctx.clearRect(0, 0, SIZE, SIZE);
+    angle += 0.004;
+
+    const pts = Array.from({ length: 6 }, (_, i) => {
+      const a = (Math.PI / 3) * i + angle;
+      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    });
+
+    // shadow
+    ctx.save();
+    ctx.translate(Math.cos(angle + 0.3) * 4, Math.sin(angle + 0.3) * 4);
+    ctx.beginPath();
+    pts.forEach((p, i) => i === 0 ? ctx.moveTo(...p) : ctx.lineTo(...p));
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(0,0,0,0.5)';
+    ctx.fill();
+    ctx.restore();
+
+    // main face
+    ctx.beginPath();
+    pts.forEach((p, i) => i === 0 ? ctx.moveTo(...p) : ctx.lineTo(...p));
+    ctx.closePath();
+    const grad = ctx.createLinearGradient(
+      cx + r * Math.cos(angle), cy + r * Math.sin(angle),
+      cx + r * Math.cos(angle + Math.PI), cy + r * Math.sin(angle + Math.PI)
+    );
+    grad.addColorStop(0, '#2a85d0');
+    grad.addColorStop(0.4, '#1a6fb5');
+    grad.addColorStop(1, '#0d3a70');
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // face divisions — shape-shift magic
+    ctx.beginPath(); ctx.moveTo(cx, cy);
+    ctx.lineTo(...pts[2]); ctx.lineTo(...pts[3]); ctx.closePath();
+    ctx.fillStyle = 'rgba(0,0,0,0.26)'; ctx.fill();
+
+    ctx.beginPath(); ctx.moveTo(cx, cy);
+    ctx.lineTo(...pts[4]); ctx.lineTo(...pts[5]); ctx.closePath();
+    ctx.fillStyle = 'rgba(0,0,0,0.16)'; ctx.fill();
+
+    ctx.beginPath(); ctx.moveTo(cx, cy);
+    ctx.lineTo(...pts[0]); ctx.lineTo(...pts[1]); ctx.closePath();
+    ctx.fillStyle = `rgba(255,255,255,${0.04 + 0.04 * Math.sin(angle * 2.1)})`; ctx.fill();
+
+    // spokes
+    pts.forEach((p, i) => {
+      if (i % 2 === 0) {
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(...p);
+        ctx.strokeStyle = `rgba(255,255,255,${0.07 + 0.04 * Math.sin(angle * 3 + i)})`;
+        ctx.lineWidth = 0.8; ctx.stroke();
+      }
+    });
+
+    // gold edge — pulsing
+    ctx.beginPath();
+    pts.forEach((p, i) => i === 0 ? ctx.moveTo(...p) : ctx.lineTo(...p));
+    ctx.closePath();
+    ctx.strokeStyle = `rgba(232,184,75,${0.6 + 0.25 * Math.sin(angle * 1.3)})`;
+    ctx.lineWidth = 1.4; ctx.stroke();
+
+    // inner ring
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = (Math.PI / 3) * i + angle;
+      i === 0
+        ? ctx.moveTo(cx + r * 0.65 * Math.cos(a), cy + r * 0.65 * Math.sin(a))
+        : ctx.lineTo(cx + r * 0.65 * Math.cos(a), cy + r * 0.65 * Math.sin(a));
+    }
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+    ctx.lineWidth = 0.8; ctx.stroke();
+
+    requestAnimationFrame(draw);
+  }
+
+  draw();
+})();
+
+
+// ── ECIRCNET ARC ANIMATION ───────────────────────────────────────────────────
+(function(){
+  const arc   = document.getElementById('closing-arc');
+  const pulse = document.getElementById('pulse-ring');
+  function animateArc(){
+    arc.setAttribute('stroke-dashoffset',80);
+    let start=null;
+    const easeOut=t=>1-Math.pow(1-t,3);
+    function step(ts){
+      if(!start)start=ts;
+      const p=Math.min((ts-start)/3200,1);
+      arc.setAttribute('stroke-dashoffset',80*(1-easeOut(p)));
+      if(p<1){requestAnimationFrame(step);}
+      else{
+        arc.setAttribute('stroke-dashoffset',0);
+        let ps=null;
+        pulse.setAttribute('opacity','0.8');
+        function pstep(ts2){
+          if(!ps)ps=ts2;
+          const pp=Math.min((ts2-ps)/700,1);
+          pulse.setAttribute('r',13+pp*22);
+          pulse.setAttribute('opacity',0.8*(1-pp));
+          if(pp<1)requestAnimationFrame(pstep);
+          else{pulse.setAttribute('opacity',0);pulse.setAttribute('r',13);setTimeout(()=>animateArc(),2500);}
+        }
+        requestAnimationFrame(pstep);
+      }
+    }
+    requestAnimationFrame(step);
+  }
+  setTimeout(()=>animateArc(),1800);
+})();
+</script>
+</body>
+</html>
